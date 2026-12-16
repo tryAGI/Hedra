@@ -62,11 +62,11 @@ namespace Hedra
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<int>? Type6 { get; set; }
+        public int? Type6 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? Type7 { get; set; }
+        public global::System.Collections.Generic.IList<int>? Type7 { get; set; }
         /// <summary>
         ///
         /// </summary>

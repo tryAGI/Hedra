@@ -60,6 +60,12 @@ namespace Hedra
         public global::System.Collections.Generic.IList<string>? Resolutions { get; set; }
 
         /// <summary>
+        /// Zero-based order in the Agent and onboarding shortlist for this modality. Null outside the shortlist and in API-key catalogs.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("onboarding_rank")]
+        public int? OnboardingRank { get; set; }
+
+        /// <summary>
         /// Backend-declared default output resolution for this model.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("default_resolution")]
@@ -250,6 +256,9 @@ namespace Hedra
         /// <param name="resolutions">
         /// Resolutions the model supports.
         /// </param>
+        /// <param name="onboardingRank">
+        /// Zero-based order in the Agent and onboarding shortlist for this modality. Null outside the shortlist and in API-key catalogs.
+        /// </param>
         /// <param name="defaultResolution">
         /// Backend-declared default output resolution for this model.
         /// </param>
@@ -338,6 +347,7 @@ namespace Hedra
             global::System.Collections.Generic.IList<string>? aspectRatios,
             global::System.Collections.Generic.IList<double>? aspectRatioRange,
             global::System.Collections.Generic.IList<string>? resolutions,
+            int? onboardingRank,
             string? defaultResolution,
             global::System.Collections.Generic.IList<string>? durations,
             global::System.Collections.Generic.IList<int>? targetFrameRates,
@@ -371,6 +381,7 @@ namespace Hedra
             this.AspectRatios = aspectRatios;
             this.AspectRatioRange = aspectRatioRange;
             this.Resolutions = resolutions;
+            this.OnboardingRank = onboardingRank;
             this.DefaultResolution = defaultResolution;
             this.Durations = durations;
             this.TargetFrameRates = targetFrameRates;
