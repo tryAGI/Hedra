@@ -43,6 +43,10 @@ namespace Hedra
         /// <summary>
         ///
         /// </summary>
+        AudioNoSpeech,
+        /// <summary>
+        ///
+        /// </summary>
         AudioReferenceRequiresVisual,
         /// <summary>
         ///
@@ -135,6 +139,7 @@ namespace Hedra
             return value switch
             {
                 GenerationReasonCode.AudioDurationTooShort => "AUDIO_DURATION_TOO_SHORT",
+                GenerationReasonCode.AudioNoSpeech => "AUDIO_NO_SPEECH",
                 GenerationReasonCode.AudioReferenceRequiresVisual => "AUDIO_REFERENCE_REQUIRES_VISUAL",
                 GenerationReasonCode.AudioSpeakerCountUnsupported => "AUDIO_SPEAKER_COUNT_UNSUPPORTED",
                 GenerationReasonCode.ImageAspectRatioUnsupported => "IMAGE_ASPECT_RATIO_UNSUPPORTED",
@@ -166,6 +171,7 @@ namespace Hedra
             return value switch
             {
                 "AUDIO_DURATION_TOO_SHORT" => GenerationReasonCode.AudioDurationTooShort,
+                "AUDIO_NO_SPEECH" => GenerationReasonCode.AudioNoSpeech,
                 "AUDIO_REFERENCE_REQUIRES_VISUAL" => GenerationReasonCode.AudioReferenceRequiresVisual,
                 "AUDIO_SPEAKER_COUNT_UNSUPPORTED" => GenerationReasonCode.AudioSpeakerCountUnsupported,
                 "IMAGE_ASPECT_RATIO_UNSUPPORTED" => GenerationReasonCode.ImageAspectRatioUnsupported,
