@@ -96,6 +96,12 @@ namespace Hedra
         public bool? RequiresCharacterOrientation { get; set; }
 
         /// <summary>
+        /// Whether a video model exposes a `generate_audio` toggle (audio on/off) when not driven by an input audio track. True when callers may pass `generate_audio=false` to suppress native audio; false when the model's audio behavior is fixed; null on models that are neither video nor video-to-video.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("supports_generate_audio")]
+        public bool? SupportsGenerateAudio { get; set; }
+
+        /// <summary>
         /// Average generation duration in milliseconds.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("eta_ms")]
@@ -274,6 +280,9 @@ namespace Hedra
         /// <param name="requiresCharacterOrientation">
         /// True on a motion-control model: a `video` request naming it runs as motion control (a `motion_control` request is also accepted) and takes an optional `generated_video_inputs.character_orientation`. No slot in `inputs` states this, because orientation is a choice that carries no media. Null on models that are neither video nor video-to-video.
         /// </param>
+        /// <param name="supportsGenerateAudio">
+        /// Whether a video model exposes a `generate_audio` toggle (audio on/off) when not driven by an input audio track. True when callers may pass `generate_audio=false` to suppress native audio; false when the model's audio behavior is fixed; null on models that are neither video nor video-to-video.
+        /// </param>
         /// <param name="etaMs">
         /// Average generation duration in milliseconds.
         /// </param>
@@ -353,6 +362,7 @@ namespace Hedra
             global::System.Collections.Generic.IList<int>? targetFrameRates,
             global::System.Collections.Generic.IList<global::Hedra.FpsEngineOption>? fpsEngines,
             bool? requiresCharacterOrientation,
+            bool? supportsGenerateAudio,
             int? etaMs,
             global::System.Collections.Generic.IList<string>? tags,
             int? maxDurationMs,
@@ -387,6 +397,7 @@ namespace Hedra
             this.TargetFrameRates = targetFrameRates;
             this.FpsEngines = fpsEngines;
             this.RequiresCharacterOrientation = requiresCharacterOrientation;
+            this.SupportsGenerateAudio = supportsGenerateAudio;
             this.EtaMs = etaMs;
             this.Tags = tags;
             this.MaxDurationMs = maxDurationMs;
