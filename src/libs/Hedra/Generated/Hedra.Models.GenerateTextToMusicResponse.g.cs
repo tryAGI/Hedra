@@ -65,7 +65,7 @@ namespace Hedra
         public required string Prompt { get; set; }
 
         /// <summary>
-        /// Optional custom lyrics (up to 10,000 characters). Sent to the provider inside the prompt (ElevenLabs prompt-mode reads lyrics from the prompt text and uses them with the requested length to place vocals).
+        /// Optional custom lyrics. Sent to the provider inside the prompt (ElevenLabs prompt-mode reads lyrics from the prompt text and uses them with the requested length to place vocals). With `lyrics` set, `prompt` and `lyrics` together hold at most 4090 characters.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lyrics")]
         public string? Lyrics { get; set; }
@@ -176,7 +176,7 @@ namespace Hedra
         /// Default Value: text_to_music
         /// </param>
         /// <param name="lyrics">
-        /// Optional custom lyrics (up to 10,000 characters). Sent to the provider inside the prompt (ElevenLabs prompt-mode reads lyrics from the prompt text and uses them with the requested length to place vocals).
+        /// Optional custom lyrics. Sent to the provider inside the prompt (ElevenLabs prompt-mode reads lyrics from the prompt text and uses them with the requested length to place vocals). With `lyrics` set, `prompt` and `lyrics` together hold at most 4090 characters.
         /// </param>
         /// <param name="forceInstrumental">
         /// Guarantee an instrumental track (no vocals). Mutually exclusive with `lyrics`.<br/>
