@@ -109,7 +109,7 @@ namespace Hedra
         public required double Progress { get; set; }
 
         /// <summary>
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("eta_sec")]
         public int? EtaSec { get; set; }
@@ -164,7 +164,7 @@ namespace Hedra
         /// The slug of the model to use. Alternative to the deprecated model id.
         /// </param>
         /// <param name="etaSec">
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

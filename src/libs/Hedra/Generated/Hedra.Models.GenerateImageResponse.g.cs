@@ -222,7 +222,7 @@ namespace Hedra
         public required double Progress { get; set; }
 
         /// <summary>
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("eta_sec")]
         public int? EtaSec { get; set; }
@@ -341,7 +341,7 @@ namespace Hedra
         /// How far the model may drift from the prompt, for models whose provider accepts it. None leaves the argument out of the provider request entirely, so the provider's own default applies. Each model's offered levels are published on its input schema.
         /// </param>
         /// <param name="etaSec">
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </param>
         /// <param name="batchResults">
         /// All generation results in the batch. Always populated (even for batch_size=1). The main response fields (id, asset_id, etc.) reflect the first successful generation.

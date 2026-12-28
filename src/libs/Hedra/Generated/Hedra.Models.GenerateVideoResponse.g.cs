@@ -201,7 +201,7 @@ namespace Hedra
         public required double Progress { get; set; }
 
         /// <summary>
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("eta_sec")]
         public int? EtaSec { get; set; }
@@ -308,7 +308,7 @@ namespace Hedra
         /// Unique identifier linking all generations in a batch.
         /// </param>
         /// <param name="etaSec">
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </param>
         /// <param name="batchResults">
         /// All generation results in the batch. Always populated (even for batch_size=1). The main response fields (id, asset_id, etc.) reflect the first successful generation.

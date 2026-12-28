@@ -47,13 +47,13 @@ namespace Hedra
         public required double Progress { get; set; }
 
         /// <summary>
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("eta_sec")]
         public int? EtaSec { get; set; }
 
         /// <summary>
-        /// Absolute UTC timestamp when the generation is estimated to complete. Clients should anchor a countdown to this rather than decaying eta_sec, since it self-corrects as the backend refines the estimate.
+        /// Absolute UTC timestamp of the generation's initial completion estimate. Anchored to the first stored estimate so clients can render a steady countdown and detect delays once the timestamp passes.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("estimated_completion_at")]
         public string? EstimatedCompletionAt { get; set; }
@@ -129,10 +129,10 @@ namespace Hedra
         /// Date the generation was submitted.
         /// </param>
         /// <param name="etaSec">
-        /// Estimated time until completion in seconds. May be None if no historical data available.
+        /// Seconds until the first completion estimate; 0 once it has passed. May be None if no historical data available.
         /// </param>
         /// <param name="estimatedCompletionAt">
-        /// Absolute UTC timestamp when the generation is estimated to complete. Clients should anchor a countdown to this rather than decaying eta_sec, since it self-corrects as the backend refines the estimate.
+        /// Absolute UTC timestamp of the generation's initial completion estimate. Anchored to the first stored estimate so clients can render a steady countdown and detect delays once the timestamp passes.
         /// </param>
         /// <param name="creditCost">
         /// Credits consumed (debits) for this generation.
