@@ -69,6 +69,10 @@ namespace Hedra
         /// <summary>
         ///
         /// </summary>
+        SandboxStartUnknown,
+        /// <summary>
+        ///
+        /// </summary>
         Unauthorized,
         /// <summary>
         ///
@@ -105,6 +109,7 @@ namespace Hedra
                 ErrorCode.NotFound => "NOT_FOUND",
                 ErrorCode.PermissionDenied => "PERMISSION_DENIED",
                 ErrorCode.ResourceExhausted => "RESOURCE_EXHAUSTED",
+                ErrorCode.SandboxStartUnknown => "SANDBOX_START_UNKNOWN",
                 ErrorCode.Unauthorized => "UNAUTHORIZED",
                 ErrorCode.Unavailable => "UNAVAILABLE",
                 ErrorCode.Unknown => "UNKNOWN",
@@ -131,6 +136,7 @@ namespace Hedra
                 "NOT_FOUND" => ErrorCode.NotFound,
                 "PERMISSION_DENIED" => ErrorCode.PermissionDenied,
                 "RESOURCE_EXHAUSTED" => ErrorCode.ResourceExhausted,
+                "SANDBOX_START_UNKNOWN" => ErrorCode.SandboxStartUnknown,
                 "UNAUTHORIZED" => ErrorCode.Unauthorized,
                 "UNAVAILABLE" => ErrorCode.Unavailable,
                 "UNKNOWN" => ErrorCode.Unknown,
